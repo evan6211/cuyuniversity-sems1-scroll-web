@@ -1,0 +1,120 @@
+/*? global clearing */
+*,
+html,
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    background-color: #333333;
+    color:white;
+}
+
+.container {
+    height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.content{
+    border: 2px solid white;
+    padding:20px;
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    border-radius:10px;
+}
+
+.content:hover{
+    background-color: aqua;
+    color:black;
+    transition:.7s ease-in-out;
+    border: 2px solid whitesmoke;
+}
+
+.bar-top{
+    width:100%;
+    height:15px;
+    position:fixed;
+    top:0;
+    left:0;
+    animation:progress, progress-color;
+    animation-timeline:scroll();
+    transform-origin:0%;
+    
+}
+
+@keyframes progress {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes progress-vertical {
+    0% {
+        transform: scaleY(0);
+    }
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+.bar-bottom{
+    width:100%;
+    height:15px;
+    position:fixed;
+    bottom: 0;
+    left:0;
+    animation:progress, progress-color;
+    animation-timeline:scroll();
+    transform-origin:100%;
+}
+
+.bar-left{
+    width:15px;
+    height:100vh;
+    position:fixed;
+    /* bottom: 0; */
+    left:0;
+    animation:progress-vertical,progress-color;
+    animation-timeline:scroll();
+    transform-origin:bottom;
+}
+
+.bar-right{
+    width:15px;
+    height:100vh;
+    position:fixed;
+    /* bottom: 0; */
+    right:0;
+    animation:progress-vertical,progress-color;
+    animation-timeline:scroll();
+    transform-origin:top;
+}
+
+@keyframes progress-color {
+    0% {
+        background-color: cyan;
+    }
+    25%{
+        background-color: aquamarine;
+    }
+    50%{
+        background-color: rgb(28, 235, 235);
+    }
+    75%{
+        background-color: rgb(39, 97, 206);
+    }
+    100% {
+        background-color: blue;
+    }
+}
